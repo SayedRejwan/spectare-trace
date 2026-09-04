@@ -15,4 +15,11 @@ tqdm
 reportlab
 telepot
 PyMuPDF
-exifreadflask
+exifread
+deepface
+openai-whisper
+Flask
+matplotlib
+jinja2
+pyttsx3
+pydub

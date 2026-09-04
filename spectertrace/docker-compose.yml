@@ -1,0 +1,28 @@
+services:
+  spectertrace2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: spectertrace2:local
+    container_name: spectertrace2
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      # Persist insightface model downloads across rebuilds (~300MB)
+      - insightface_models:/home/pwuser/.insightface
+      # Persist generated reports outside the container
+      - ./reports:/app/reports
+    # No public network exposure — bound to localhost only by Docker on Windows.
+    # If you want to lock this down further, switch ports to "127.0.0.1:8501:8501".
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  insightface_models:

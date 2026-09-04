@@ -3,7 +3,7 @@ from app.core.leakscan import check_breach
 from app.core.aliashunter import search_alias
 from app.core.anonymity import calculate_score
 
-st.title("SpecterTrace 🔍 Digital Footprint Intelligence Engine")
+st.title("SpecterTrace Phase 2 🔍 Digital Footprint Intelligence Engine")
 
 email = st.text_input("🔐 Target Email")
 username = st.text_input("🧬 Target Alias")
