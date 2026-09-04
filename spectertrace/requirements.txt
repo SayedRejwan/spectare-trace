@@ -1,4 +1,3 @@
-streamlit
 requests
 beautifulsoup4
 playwright
@@ -15,4 +14,7 @@ tqdm
 reportlab
 telepot
 PyMuPDF
-exifreadflask
+exifread
+Flask
+matplotlib
+jinja2
