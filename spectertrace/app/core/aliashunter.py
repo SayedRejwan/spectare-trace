@@ -130,57 +130,57 @@ def _medium(username: str) -> AliasResult:
     if r.status_code == 410:
         return {"exists": False, "url": url}  # Account suspended/gone
     if r.status_code == 200:
-        text = r.text.lower()
+            text = r.text.lower()
 
-        # Check for explicit NOT FOUND markers in Apollo state FIRST
-        not_found_apollo_markers = [
-            f'"userresult({{"id":null,"username":"{username.lower()}"}})":{{\\"__typename__":\\"notfound\\"}}',
-            '"__typename__":\\"notfound\\"',
-        ]
-        if any(marker in text for marker in not_found_apollo_markers):
-            return {"exists": False, "url": url}
+            # Check for explicit NOT FOUND markers in Apollo state FIRST
+            not_found_apollo_markers = [
+                f'"userresult({{"id":null,"username":"{username.lower()}"}})":{{\\"__typename__":\\"notfound\\"}}',
+                '"__typename__":\\"notfound\\"',
+            ]
+            if any(marker in text for marker in not_found_apollo_markers):
+                return {"exists": False, "url": url}
 
-        # Modern Medium embeds user data in __APOLLO_STATE__ or similar
-        # Check for POSITIVE existence signals FIRST (more reliable)
-        # Look for actual user profile data, not just URL patterns in page template
-        positive_markers = [
-            '"userslug":',           # Actual user slug in Apollo state
-            '"username":',           # User object field
-            '"name":',               # User display name field
-            '"followercount":',      # Follower count (number)
-            '"followingcount":',     # Following count (number)
-            '"socialstats":',        # Social stats object
-            '"issuspended":',        # Suspension status
-            '"vieweredge":',         # Viewer edge (auth context)
-            f'"userresult({{"username":"{username.lower()}"}})":{{\\"__typename__":\\"user\\"}}',
-            f'"user({{"username":"{username.lower()}"}})":{{\\"__typename__":\\"user\\"}}',
-        ]
-        if any(marker in text for marker in positive_markers):
-            return {"exists": True, "url": url}
+            # Modern Medium embeds user data in __APOLLO_STATE__ or similar
+            # Check for POSITIVE existence signals FIRST (more reliable)
+            # Look for actual user profile data, not just URL patterns in page template
+            positive_markers = [
+                '"userslug":',           # Actual user slug in Apollo state
+                '"username":',           # User object field
+                '"name":',               # User display name field
+                '"followercount":',      # Follower count (number)
+                '"followingcount":',     # Following count (number)
+                '"socialstats":',        # Social stats object
+                '"issuspended":',        # Suspension status
+                '"vieweredge":',         # Viewer edge (auth context)
+                f'"userresult({{"username":"{username.lower()}"}})":{{\\"__typename__":\\"user\\"}}',
+                f'"user({{"username":"{username.lower()}"}})":{{\\"__typename__":\\"user\\"}}',
+            ]
+            if any(marker in text for marker in positive_markers):
+                return {"exists": True, "url": url}
 
-        # Also check for profile-specific meta tags
-        profile_meta_markers = [
-            f'"@id": "https://medium.com/@{username}"',
-            f'medium.com/@{username}"',
-        ]
-        if any(marker in text for marker in profile_meta_markers):
-            return {"exists": True, "url": url}
+            # Also check for profile-specific meta tags
+            profile_meta_markers = [
+                f'"@id": "https://medium.com/@{username}"',
+                f'medium.com/@{username}"',
+            ]
+            if any(marker in text for marker in profile_meta_markers):
+                return {"exists": True, "url": url}
 
-        # Only if NO positive signals, check for explicit "not found" markers
-        not_found_markers = [
-            "this account doesn't exist",
-            "user not found",
-            "page not found",
-            "404",
-            "the page you're looking for doesn't exist",
-            "account suspended",
-            "410",
-        ]
-        if any(marker in text for marker in not_found_markers):
-            return {"exists": False, "url": url}
+            # Only if NO positive signals, check for explicit "not found" markers
+            not_found_markers = [
+                "this account doesn't exist",
+                "user not found",
+                "page not found",
+                "404",
+                "the page you're looking for doesn't exist",
+                "account suspended",
+                "410",
+            ]
+            if any(marker in text for marker in not_found_markers):
+                return {"exists": False, "url": url}
 
-        # If we can't determine, mark as unknown rather than false positive
-        return {"exists": None, "url": url, "error": "ambiguous_200"}
+            # If we can't determine, mark as unknown rather than false positive
+            return {"exists": None, "url": url, "error": "ambiguous_200"}
     return {"exists": None, "url": url, "error": f"http_{r.status_code}"}
 
 

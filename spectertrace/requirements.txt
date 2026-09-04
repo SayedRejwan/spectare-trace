@@ -1,4 +1,3 @@
-streamlit
 requests
 beautifulsoup4
 playwright
@@ -16,10 +15,6 @@ reportlab
 telepot
 PyMuPDF
 exifread
-deepface
-openai-whisper
 Flask
 matplotlib
 jinja2
-pyttsx3
-pydub
